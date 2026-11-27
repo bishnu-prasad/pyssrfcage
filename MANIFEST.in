@@ -1,0 +1,9 @@
+include README.md
+include LICENSE
+include SECURITY.md
+include CONTRIBUTING.md
+include GOOD_FIRST_ISSUES.md
+recursive-include src/pyssrfcage *.py py.typed
+recursive-include tests *.py
+recursive-include examples *.py
+recursive-include scripts *.py

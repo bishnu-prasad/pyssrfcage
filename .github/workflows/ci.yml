@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit tests
+        run: PYTHONPATH=src python3 -m unittest discover -s tests
+
+      - name: Run CLI smoke test
+        run: |
+          PYTHONPATH=src python3 -m pyssrfcage check https://example.com/ --json
+          set +e
+          PYTHONPATH=src python3 -m pyssrfcage check https://169.254.169.254/latest/meta-data/ --json
+          status=$?
+          set -e
+          test "$status" -eq 1
+
+      - name: Run examples
+        run: |
+          PYTHONPATH=src python3 examples/basic_usage.py
+          PYTHONPATH=src python3 examples/dns_pinning.py
+          PYTHONPATH=src python3 examples/redirect_chain.py
+
+      - name: Build isolated distributions
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install build
+          python3 -m build
+
+      - name: Inspect distributions
+        run: python3 scripts/check_dist.py

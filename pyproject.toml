@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyssrfcage"
+version = "1.0.0"
+description = "Zero-dependency SSRF, cloud metadata, DNS-rebinding, IP-obfuscation and redirect-chain security firewall"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "draarivpatel-ui contributors" }]
+keywords = [
+    "ssrf",
+    "security",
+    "url",
+    "dns-rebinding",
+    "cloud-metadata",
+    "ip-obfuscation",
+    "redirect",
+    "firewall",
+    "zero-dependency",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Networking",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+pyssrfcage = "pyssrfcage.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/draarivpatel-ui/pyssrfcage"
+Repository = "https://github.com/draarivpatel-ui/pyssrfcage"
+Issues = "https://github.com/draarivpatel-ui/pyssrfcage/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pyssrfcage*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+pyssrfcage = ["py.typed"]
