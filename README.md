@@ -1,5 +1,7 @@
 # pyssrfcage
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/draarivpatel-ui/pyssrfcage/badge)](https://scorecard.dev/viewer/?uri=github.com/draarivpatel-ui/pyssrfcage)
+
 `pyssrfcage` is a zero-dependency SSRF security firewall for Python 3.9 and
 newer. It validates URLs before your code opens a socket, recognizes obfuscated
 IP literals, blocks cloud metadata endpoints, pins DNS answers against
